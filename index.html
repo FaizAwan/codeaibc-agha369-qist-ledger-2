@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installment Manager — Customer Installment Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9-4 9 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div>
+          <h1 class="brand-name">Installment Manager</h1>
+          <p class="brand-sub">Customer monthly installment records</p>
+        </div>
+      </div>
+      <div class="summary">
+        <div class="stat">
+          <span class="stat-label">Customers</span>
+          <span class="stat-value" id="statCustomers">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Paid</span>
+          <span class="stat-value" id="statPaid">0</span>
+        </div>
+        <div class="stat stat-warn">
+          <span class="stat-label">Remaining</span>
+          <span class="stat-value" id="statRemaining">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card form-card" aria-labelledby="addHeading">
+      <h2 id="addHeading" class="section-title">Naya customer add karein</h2>
+      <form id="customerForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="cName">Customer name</label>
+          <input type="text" id="cName" name="name" placeholder="e.g. Ahmed Ali" required />
+        </div>
+        <div class="field">
+          <label for="cPhone">Phone</label>
+          <input type="tel" id="cPhone" name="phone" placeholder="0300-0000000" />
+        </div>
+        <div class="field">
+          <label for="cItem">Item / scheme</label>
+          <input type="text" id="cItem" name="item" placeholder="e.g. Fridge, 12 months" required />
+        </div>
+        <div class="field">
+          <label for="cTotal">Total installments</label>
+          <input type="number" id="cTotal" name="total" min="1" max="120" placeholder="12" required />
+        </div>
+        <div class="field">
+          <label for="cAmount">Installment amount (Rs)</label>
+          <input type="number" id="cAmount" name="amount" min="1" step="1" placeholder="5000" required />
+        </div>
+        <div class="field field-submit">
+          <button type="submit" class="btn btn-primary">Add customer</button>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="toolbar" aria-label="Customer list tools">
+      <div class="search-wrap">
+        <label class="visually-hidden" for="search">Search customers</label>
+        <input type="search" id="search" placeholder="Naam ya item se search karein" />
+      </div>
+      <div class="filter-wrap">
+        <label for="filter" class="visually-hidden">Filter</label>
+        <select id="filter">
+          <option value="all">All customers</option>
+          <option value="pending">Baqaya (remaining) hai</option>
+          <option value="clear">Poori tarah clear</option>
+        </select>
+      </div>
+    </section>
+
+    <section aria-label="Customers">
+      <div id="emptyState" class="empty" hidden>
+        <p class="empty-title">Abhi koi customer nahi</p>
+        <p>Upar form se pehla customer add karein. Data isi browser mein save rehta hai.</p>
+      </div>
+      <ul id="customerList" class="customer-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <template id="customerCardTpl">
+    <li class="customer-card">
+      <div class="cc-head">
+        <div class="cc-id">
+          <h3 class="cc-name"></h3>
+          <p class="cc-meta"></p>
+        </div>
+        <button class="btn btn-danger btn-small" type="button">Delete</button>
+      </div>
+      <div class="cc-progress">
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <p class="cc-count"></p>
+      </div>
+      <div class="cc-actions">
+        <button class="btn btn-primary btn-small act-pay">Installment paid</button>
+        <button class="btn btn-ghost btn-small act-undo">Undo last</button>
+      </div>
+      <p class="cc-msg" role="status"></p>
+    </li>
+  </template>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
